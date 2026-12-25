@@ -17,8 +17,8 @@
 <section class="end"><div class="w"><h2 class="slip">那麼，你想問什麼？</h2><p>兩種結局，約四十分鐘。手機、電腦打開網頁就能玩，目前沒有配音。</p><div class="act"><a class="btn" href="https://larch.ink/play/market/39bba2fa-ed32-496c-9667-45bd6678fa3f">到 Larch 開始玩</a></div></div></section>
 <script>
 document.querySelectorAll('.pin').forEach(function(b){b.onclick=function(){document.querySelectorAll('.pin').forEach(function(x){x.setAttribute('aria-pressed',x===b)});document.querySelectorAll('.room').forEach(function(r){r.hidden=r.id!=='r-'+b.dataset.r})}});
-var au=new Audio(),cur=null;function st(){document.querySelectorAll('.trk button').forEach(function(x){x.setAttribute('aria-pressed',x===cur&&!au.paused)})}
-document.querySelectorAll('.trk button').forEach(function(b){b.onclick=function(){if(cur===b){au.paused?au.play():au.pause()}else{if(cur)cur.querySelector('i').style.width=0;cur=b;au.src=b.dataset.a;au.play()}}});
+var au=new Audio(),cur=null;function go(){au.play().catch(function(){})}function st(){document.querySelectorAll('.trk button').forEach(function(x){x.setAttribute('aria-pressed',x===cur&&!au.paused)})}
+document.querySelectorAll('.trk button').forEach(function(b){b.onclick=function(){if(cur===b){au.paused?go():au.pause()}else{if(cur)cur.querySelector('i').style.width=0;cur=b;au.src=b.dataset.a;go()}}});
 ['play','pause','ended'].forEach(function(t){au.addEventListener(t,st)});au.ontimeupdate=function(){if(cur&&au.duration)cur.querySelector('i').style.width=au.currentTime/au.duration*100+'%'};
 </script>
 <footer><div class="w"><p>《提拉米蘇格拉底》，林亞澤。圖與音樂由 AI 生成。<br>程式碼 MIT，劇本、圖與音樂 <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hant">CC BY-NC 4.0</a>。貓不能吃提拉米蘇，咖啡和巧克力對貓有毒。</p><div class="footer-icons">
