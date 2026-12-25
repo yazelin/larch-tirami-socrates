@@ -2,7 +2,7 @@
 """產圖：python3 art/gen.py [id…]；清單 art/shots.json（prompt、refs、size），一律走 tools/gen11.py（.11 排隊）。已有成品就跳過，--force 重畫。"""
 import json, subprocess, sys, os, threading, queue
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); S = json.load(open(f"{R}/art/shots.json"))
-STYLE = "手繪不透明水彩遊戲插畫，造型圓潤簡潔，深咖啡色的清楚輪廓線，色盤是可可棕、奶油白、濃縮咖啡黑與深沉的藍綠，櫻桃紅只當小小的重點色，看得到紙紋與顏料顆粒，現代台灣老街，帶一點幽默的偵探故事氣氛。"
+STYLE = "手繪不透明水彩遊戲插畫，造型圓潤簡潔，深咖啡色的清楚輪廓線，色盤是可可棕、奶油白、濃縮咖啡黑與深沉的藍綠，櫻桃紅只當小小的重點色，看得到紙紋與顏料顆粒，現代台灣老街，氣氛帶一點幽默。"
 args = [a for a in sys.argv[1:] if not a.startswith("--")]; ids = args or list(S); q = queue.Queue()
 for i in ids: q.put(i)
 def path(i): return f"{R}/art/{'ref' if S[i].get('ref') else 'cg'}/{i}.png"
