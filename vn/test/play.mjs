@@ -5,7 +5,7 @@ const require = createRequire(process.env.HOME + '/larch-preview/'); const { chr
 const arg = (k, d) => { const a = process.argv.find(x => x.startsWith('--' + k + '=')); return a ? a.split('=')[1] : d; }; const flag = k => process.argv.includes('--' + k);
 const URL0 = process.argv[2], route = arg('route', 'ea'), shots = arg('shots'), messy = flag('messy'), mobile = flag('mobile');
 const G = JSON.parse(fs.readFileSync(new URL('./games.json', import.meta.url))); if (shots) fs.mkdirSync(shots, { recursive: true });
-const b = await chromium.launch({ executablePath: '/opt/google/chrome/chrome', args: ['--mute-audio', '--autoplay-policy=no-user-gesture-required'] });
+const b = await chromium.launch({ executablePath: mobile ? process.env.HOME + '/.cache/ms-playwright/chromium_headless_shell-1228/chrome-headless-shell-linux64/chrome-headless-shell' : '/opt/google/chrome/chrome', /* 一般版 Chrome 的觸控模擬會把內嵌框裡的 click 送錯位置 */ args: ['--mute-audio', '--autoplay-policy=no-user-gesture-required'] });
 const ctx = await b.newContext(mobile ? { ...devices['iPhone 13 landscape'], deviceScaleFactor: 1 } : { viewport: flag('big') ? { width: 1920, height: 1080 } : { width: 1280, height: 720 } }); const page = await ctx.newPage();
 const bad = new Set(), errs = []; page.on('response', r => { if (r.status() >= 400 && /\.(webp|mp3|png)/.test(r.url())) bad.add(r.status() + ' ' + r.url()); }); page.on('pageerror', e => errs.push(String(e)));
 const zz = ms => page.waitForTimeout(ms), log = (...a) => console.log(...a); let n = 0; const seen = {};
