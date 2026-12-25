@@ -4,7 +4,6 @@ art/cand/
 audio/raw/
 __pycache__/
 *.log
-vn/local/
 vn/project*.json
 vn/backup*.json
 vn/publish_response.json
@@ -12,3 +11,6 @@ vn/feedback*
 art/old/
 audio/out/
 *.pyc
+art/cg/
+art/ref/
+vn/media_sha.json

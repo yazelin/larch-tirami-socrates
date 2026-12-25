@@ -1,0 +1,5 @@
+#!/bin/bash
+# 打開《提拉米蘇格拉底》的案件審閱頁。用法：tirami　檢查矛盾：tirami check
+D="$(dirname "$(readlink -f "$0")")"; O=(--db "$D/store/m.db" --ops "$D/store/ops")
+if [ "$1" = check ]; then shift; exec mycelium case-check --space tirami "${O[@]}" "$@"; fi
+exec mycelium view "${O[@]}" "$@"
