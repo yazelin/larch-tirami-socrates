@@ -11,7 +11,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
 .bg{position:absolute;inset:0;background-size:100% 100%;transition:opacity .45s}
 #play{position:absolute;inset:0}
 /* 上方：任務條、蛋糕、貓、點菜本 */
-#top{position:absolute;z-index:20;left:0;right:0;top:0;display:flex;align-items:flex-start;gap:calc(1*var(--u));padding:calc(1.1*var(--u)) calc(1.4*var(--u));pointer-events:none}
+#top{position:absolute;z-index:20;left:0;right:0;top:0;display:flex;align-items:flex-start;gap:calc(1*var(--u));padding:calc(1.1*var(--u)) max(calc(1.4*var(--u)),calc(118px - (100vw - 100*var(--u))/2)) 0 calc(1.4*var(--u));pointer-events:none}/* 右上角 118px 留給平台的留彈幕、關閉按鈕 */
 #top>*{pointer-events:auto}
 #goal{background:var(--ink);color:var(--cream);padding:.35em 1em .4em;border-radius:.3em 1.1em 1.1em .3em;max-width:calc(52*var(--u));box-shadow:0 .2em 0 rgba(0,0,0,.35)}
 #goal:empty{visibility:hidden}

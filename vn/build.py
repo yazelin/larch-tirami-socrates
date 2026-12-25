@@ -50,11 +50,12 @@ def compile_():
     def add(sid,data,start_tail=True):
         nonlocal tails
         cid=f"{sid}-{sum(1 for n in N if n['id'].startswith(sid+'-'))+1:03d}"
-        data={"title":cid,"background":st["cg"],"stage":{"actors":[]},"characterLayers":[],**data}
+        data={"title":titles[sid],"background":st["cg"],"stage":{"actors":[]},"characterLayers":[],**data}
         if st["bgm"] and data["type"]!="setVariable": data["bgm"],data["bgmLoop"]=st["bgm"],True; st["bgm"]=None
         N.append({"id":cid,"type":"story","data":data}); first.setdefault(sid,cid)
         for s,h,c in tails: E.append((s,cid,h,c))
         tails=[(cid,None,None)]; return cid
+    titles={a:b for a,b,_ in parse()}
     def flush(sid):
         if st["sets"]:
             ops=st["sets"]; st["sets"]=[]; add(sid,{"type":"setVariable","variableOps":ops})
@@ -122,7 +123,7 @@ def main():
      "customInterfaces":{k:{"enabled":True,"html":ui(f)} for k,f in (("title","title.html"),("dialogue","dialogue.html"),("choices","choices.css"),("menu","menu.css"))},
      "organization":{"tags":["提拉米蘇格拉底"]}}
     hud=ENGINE.replace("/*CFG*/null",js({"mode":"hud"})).replace("/*NB*/null",js(NB))
-    settings["plugins"]={"tirami-notebook":{"enabled":True,"playback":{"version":"1.0.0","permissions":["variables:read"],"huds":[{"id":"book","title":"點菜本","anchor":"top-right","width":150,"height":64,"offsetX":14,"offsetY":14,"interactive":True,"visibleVariable":"hud","readVariables":VN,"writeVariables":[],"html":hud}],"defaults":{}}}}
+    settings["plugins"]={"tirami-notebook":{"enabled":True,"playback":{"version":"1.0.0","permissions":["player:ui","variables:read"],"huds":[{"id":"book","title":"點菜本","anchor":"top-right","width":150,"height":64,"offsetX":124,"offsetY":8,"interactive":True,"visibleVariable":"hud","readVariables":VN,"writeVariables":[],"html":hud}],"defaults":{}}}}
     P={"id":"project-tirami-local","name":TITLE,"description":DESC,"schemaVersion":1,"locale":"zh-Hant","languages":[{"code":"zh-Hant","label":"繁體中文","voiceMode":"shared"}],"activeBoardId":"board-main","startBoardId":"board-main","boardOrder":["board-main"],"variables":variables,"characters":chars,"media":[],"settings":settings,"boards":[{"id":"board-main","kind":"story","mode":"story","name":TITLE,"nodes":N,"edges":E}]}
     (V/("project_remote.json" if REMOTE else "project.json")).write_text(json.dumps(P,ensure_ascii=False,indent=1))
     (V/"assets.json").write_text(json.dumps({p:p for p in sorted(used)},indent=1))

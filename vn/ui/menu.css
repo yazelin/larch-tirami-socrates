@@ -25,3 +25,5 @@
 [data-larch-ui="save-slot"] .save-slot-actions button { background: #f3e6cf !important; color: #2b1a14 !important; border: 2px solid rgba(138,90,52,.5) !important; border-radius: 8px 5px 9px 6px !important; }
 [data-larch-ui="save-slot"] .save-slot-actions button:hover, [data-larch-ui="save-slot"] .save-slot-actions button:focus-visible { background: #ffe09a !important; }
 [data-larch-ui="save-slot"] button:disabled { background: #efe6d4 !important; color: #a08a6e !important; }
+[data-larch-ui="save-slot"]:not(.is-empty) .save-slot-info { background: rgba(255,246,228,.94) !important; padding: 6px 10px !important; border-radius: 6px !important; }
+[data-larch-ui="save-slot"] .save-slot-info b, [data-larch-ui="save-slot"] .save-slot-info strong { font-size: 15px; }
