@@ -6,7 +6,8 @@
 金鑰 ~/.config/larch/key，只在記憶體裡。用法：python3 vn/push.py"""
 import json, os, re, sys, time, urllib.request, urllib.error
 V = os.path.dirname(os.path.abspath(__file__))
-PID = json.load(open(os.path.join(V, "larch.json")))["projectId"]   # vn/create.py 建立時寫入; API = "https://larch.ink/api/agent"
+PID = json.load(open(os.path.join(V, "larch.json")))["projectId"]   # vn/create.py 建立時寫入
+API = "https://larch.ink/api/agent"
 KEY = open(os.path.expanduser("~/.config/larch/key")).read().strip()
 def call(method, path, body=None, etag=None):
     h = {"Authorization": "Bearer " + KEY, "Content-Type": "application/json", "User-Agent": "Mozilla/5.0"}

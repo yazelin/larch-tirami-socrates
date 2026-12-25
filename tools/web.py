@@ -11,7 +11,7 @@ for p in sorted([*(R/"art/cg").glob("*.png"),*(R/"art/ref").glob("loc_*.png")]):
         if th<=h: im=im.crop((0,(h-th)//2,w,(h-th)//2+th))
         else: tw=round(h*16/9);im=im.crop(((w-tw)//2,0,(w-tw)//2+tw,h))
     if im.width>W: im=im.resize((W,round(im.height*W/im.width)),Image.LANCZOS)
-    for q in (86,80,74,68,60,50):
+    for q in (86,80,74,68,60,50,44,38):
         b=io.BytesIO();im.save(b,"WEBP",quality=q,method=6)
         if b.tell()<250_000: break
     o.write_bytes(b.getvalue());print(o.name,im.size,b.tell()//1024,"KB",q)
