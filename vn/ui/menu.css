@@ -1,0 +1,27 @@
+/* larch-skill-part: menu */
+/* @larch-params { "accent": { "type": "color", "label": "主色", "default": "#b8233a" } } */
+/* 《提拉米蘇格拉底》設定、存讀檔、對話紀錄：奶油色紙面、可可色邊、櫻桃紅主色 */
+:scope:is([data-larch-ui="settings"], [data-larch-ui="save"], [data-larch-ui="history"]) {
+  --vn-settings-surface: #fff6e4 !important; --vn-settings-accent: var(--skin-accent, #b8233a) !important; --vn-settings-text: #2b1a14 !important;
+  --vn-settings-button: #f3e6cf !important; --vn-settings-button-text: #2b1a14 !important; --vn-settings-border: rgba(120,72,40,.45) !important; --vn-settings-radius: 10px !important;
+  --vn-history-surface: #fff6e4 !important; --vn-history-text: #2b1a14 !important; --vn-history-accent: var(--skin-accent, #b8233a) !important;
+  background: #fff6e4 !important; color: #2b1a14; border: 0 solid #5b3a29 !important; border-radius: 10px !important;
+  box-shadow: 0 10px 0 #e2b878, 0 18px 0 #5b3a29, 0 24px 60px -20px rgba(40,25,10,.7) !important; font-family: var(--larch-project-font, "Chocolate Classical Sans", serif); color-scheme: light; }
+:scope > header h2 { letter-spacing: .2em; color: #2b1a14; }
+:scope > header small { color: #7a6656; }
+:scope > header button { color: #6b4a2e; opacity: 1; }
+[data-larch-ui="settings-tab"][aria-selected="true"] { background: var(--skin-accent, #b8233a) !important; color: #fff !important; }
+[data-larch-ui="save-slot"] { border: 2px solid rgba(138,90,52,.45); border-radius: 10px 6px 12px 7px; background: #fffdf7; }
+[data-larch-ui="save-slot"]:hover, [data-larch-ui="save-slot"]:focus-visible { border-color: var(--skin-accent, #b8233a); }
+[data-larch-ui="save-slot"].is-empty figure { background: #f3e6cf; color: #9a7a5a; }
+[data-larch-ui="save-slot"] .save-slot-info { text-shadow: none; }
+[data-larch-ui="save-slot"].is-empty .save-slot-info * { color: #5a4532; }
+.save-slot-pagination button { background: transparent; color: #7a5a3c; border: 0; }
+.save-slot-pagination button[aria-current="page"] { background: #f3e6cf; color: #2b1a14; }
+[data-larch-ui="history-entry"] b { color: #b8233a; letter-spacing: .1em; }
+:scope[data-larch-ui="title-corner"] button { color: #6b4a2e; }
+[data-larch-ui="save-slot"] figure::after { background: linear-gradient(to bottom, transparent 50%, rgba(255,246,228,.85)) !important; }
+[data-larch-ui="save-slot"] .save-slot-info * { color: #2b1a14; }
+[data-larch-ui="save-slot"] .save-slot-actions button { background: #f3e6cf !important; color: #2b1a14 !important; border: 2px solid rgba(138,90,52,.5) !important; border-radius: 8px 5px 9px 6px !important; }
+[data-larch-ui="save-slot"] .save-slot-actions button:hover, [data-larch-ui="save-slot"] .save-slot-actions button:focus-visible { background: #ffe09a !important; }
+[data-larch-ui="save-slot"] button:disabled { background: #efe6d4 !important; color: #a08a6e !important; }

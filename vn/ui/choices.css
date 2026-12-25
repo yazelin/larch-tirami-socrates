@@ -1,0 +1,17 @@
+/* larch-skill-part: choices */
+/* @larch-params { "ink": { "type": "color", "label": "字色", "default": "#28425c" } } */
+/* 《提拉米蘇格拉底》選項：夾在出單軌上的手寫點菜單 */
+:scope.vn2-choices-floating { left: 50% !important; right: auto !important; top: 40% !important; bottom: auto !important; translate: -50% -50% !important; transform: none !important;
+  width: min(74vw, 1100px) !important; max-width: none !important; display: flex !important; flex-direction: row; justify-content: center; align-items: flex-start; gap: 3vw; padding: 1.6vw 2vw 0 !important;
+  border: 0 !important; border-top: max(8px, 1vw) solid #8b979b !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; backdrop-filter: none !important; }
+[data-larch-ui="choice"] { flex: 1 1 0; display: grid !important; place-items: center; width: auto !important; min-height: 13vw; padding: 1.4vw 1.6vw !important; border: 0 !important; border-radius: 0 !important;
+  background: #fffdf6 repeating-linear-gradient(transparent 0 2.9vw, #cfe0e4 2.9vw 3vw) !important; box-shadow: 0 .7vw 1.6vw rgba(0,0,0,.5) !important; color: var(--skin-ink, #28425c) !important;
+  font-family: "LXGW WenKai TC", "Kaiti TC", "BiauKai", serif !important; font-weight: 700; font-size: clamp(19px, 2.5vw, 40px) !important; line-height: 1.4 !important; text-align: center; transform: rotate(-1.4deg); transform-origin: 50% 0; transition: transform .18s; }
+[data-larch-ui="choice"]:nth-child(even) { transform: rotate(1.2deg); }
+[data-larch-ui="choice"]:hover, [data-larch-ui="choice"]:focus-visible { transform: rotate(0) translateY(.6vw); background-color: #ffe9b0 !important; outline: none; }
+[data-larch-ui="choice"]:active { transform: translateY(1vw); }
+[data-larch-ui="choice-index"], [data-larch-ui="choice-arrow"] { display: none !important; }
+[data-larch-ui="choice-text"] { text-align: center; }
+:scope:not(.vn2-choices-floating) { display: flex !important; flex-direction: column; gap: 1.4vw; background: none !important; border: 0 !important; box-shadow: none !important; }
+@media (orientation: portrait) { :scope.vn2-choices-floating { width: 90vw !important; flex-direction: column; align-items: stretch; } [data-larch-ui="choice"] { min-height: 20vw; font-size: 5.4vw !important; } }
+@media (prefers-reduced-motion: reduce) { [data-larch-ui="choice"] { transition: none; } }

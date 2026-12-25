@@ -1,0 +1,16 @@
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Chocolate+Classical+Sans&family=LXGW+WenKai+TC:wght@700&display=swap");
+html{--larch-project-font:"Chocolate Classical Sans","Noto Sans TC",sans-serif!important}
+*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;background:#1a100c;font-family:var(--larch-project-font)}
+img{position:fixed;inset:0;width:100%;height:100%;object-fit:cover}.sh{position:fixed;inset:0;background:linear-gradient(90deg,rgba(26,16,12,.88),rgba(26,16,12,.45) 38%,transparent 60%)}
+main{position:fixed;left:5vw;top:50%;transform:translateY(-50%);color:#fff6e4}
+h1{font-size:min(8.2vw,15vh);line-height:1.12;font-weight:400;letter-spacing:.02em;text-shadow:0 .05em 0 #5b3a29}h1 span{display:block}h1 .b{margin-left:3em}
+/* 兩個名字共用一個「蘇」：第二行從第四個字的下方接下去 */
+h1 em{font-style:normal;color:#ffcf7d}
+p{margin:1.2em 0 1.6em;font-size:max(15px,1.6vw);line-height:1.7}
+button{display:block;font:inherit;font-size:max(17px,1.9vw);padding:.55em 1.6em;min-height:46px;margin-bottom:.8em;border:0;border-radius:.35em;cursor:pointer;background:#fff6e4;color:#2b1a14;box-shadow:0 .28em 0 #e2b878,0 .5em 0 #5b3a29;transition:transform .12s}button.s{background:#b8233a;color:#fff;box-shadow:0 .28em 0 #6f1021}button:hover{transform:translateY(-.12em)}button:active{transform:translateY(.2em)}button:focus-visible{outline:3px solid #ffd27a;outline-offset:3px}button[hidden]{display:none}button:disabled{opacity:.45}
+i{position:fixed;top:-3%;width:4px;height:4px;border-radius:50%;background:#7a4a30;animation:f linear infinite}@keyframes f{to{transform:translate(3vw,108vh)}}@media(prefers-reduced-motion:reduce){i{display:none}}
+</style>
+<img data-larch-slot="cover" alt=""><div class="sh"></div>
+<main><h1 aria-label="提拉米蘇格拉底"><span>提拉米<em>蘇</em></span><span class="b"><em style="visibility:hidden;position:absolute">蘇</em>格拉底</span></h1><p>一隻貓，一個只問問題的偵探。<br>四個人都說了謊，要怎麼問，他們才會說實話？</p><button class="s" data-larch-action="start">開始</button><button data-larch-action="continue">繼續</button></main>
+<script>for(var k=0;k<26;k++){var d=document.createElement('i');d.style.left=Math.random()*100+'%';d.style.animationDuration=6+Math.random()*8+'s';d.style.animationDelay=-Math.random()*12+'s';d.style.opacity=.4+Math.random()*.5;document.body.appendChild(d)}</script>
