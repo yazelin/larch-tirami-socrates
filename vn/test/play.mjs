@@ -6,7 +6,7 @@ const arg = (k, d) => { const a = process.argv.find(x => x.startsWith('--' + k +
 const URL0 = process.argv[2], route = arg('route', 'ea'), shots = arg('shots'), messy = flag('messy'), mobile = flag('mobile');
 const G = JSON.parse(fs.readFileSync(new URL('./games.json', import.meta.url))); if (shots) fs.mkdirSync(shots, { recursive: true });
 const b = await chromium.launch({ executablePath: '/opt/google/chrome/chrome', args: ['--mute-audio', '--autoplay-policy=no-user-gesture-required'] });
-const ctx = await b.newContext(mobile ? { ...devices['iPhone 13 landscape'], deviceScaleFactor: 1 } : { viewport: { width: 1280, height: 720 } }); const page = await ctx.newPage();
+const ctx = await b.newContext(mobile ? { ...devices['iPhone 13 landscape'], deviceScaleFactor: 1 } : { viewport: flag('big') ? { width: 1920, height: 1080 } : { width: 1280, height: 720 } }); const page = await ctx.newPage();
 const bad = new Set(), errs = []; page.on('response', r => { if (r.status() >= 400 && /\.(webp|mp3|png)/.test(r.url())) bad.add(r.status() + ' ' + r.url()); }); page.on('pageerror', e => errs.push(String(e)));
 const zz = ms => page.waitForTimeout(ms), log = (...a) => console.log(...a); let n = 0; const seen = {};
 const shot = async name => { if (shots && !seen[name]) { seen[name] = 1; await page.screenshot({ path: `${shots}/${String(++n).padStart(3, '0')}-${name}.png` }); } };
@@ -57,6 +57,12 @@ while (Date.now() - t0 < 25 * 60e3) {
   const [df, t] = await frames(() => { const x = document.querySelector('[data-larch-slot="text"]'); return x && x.getClientRects().length && x.textContent.trim() ? ((document.querySelector('[data-larch-slot="speaker"]') || {}).textContent || '') + '：' + x.textContent.trim() : null; });
   if (t && t !== last) { count++; if (flag('lines')) log(t); if (shots && flag('lines')) { await zz(350); await shot('句' + count); } } same = t === last ? same + 1 : 0; last = t || last;
   if (same > 60) { await page.screenshot({ path: (shots || '/tmp/claude-1000/s/149177080011/scratchpad') + '/stuck.png' }); log('✗ 卡住', t); break; }
+  // --save：第一個對質結束後存檔、重新整理、讀回，台詞與點菜本的線索都要跟存檔時一樣
+  if (flag('save') && seen.talk_han && !seen.saved && t) { seen.saved = 1; const hud = () => frames(() => typeof CFG !== 'undefined' && CFG && CFG.mode === 'hud' ? JSON.stringify(Object.entries(V).filter(([, v]) => Number(v)).sort()) : null).then(x => x[1]);
+    const any = async re => { for (const f of page.frames()) { const l = f.locator('button:visible', { hasText: re }); if (await l.count().catch(() => 0)) { await press(l.first()); return 1; } } return 0; };
+    const line = () => frames(() => { const x = document.querySelector('[data-larch-slot="text"]'); return x && x.textContent.trim() || null; }).then(x => x[1]); await zz(1500); const a = [await line(), await hud()];
+    log('存檔', await any(/^存檔$/)); await zz(1200); log('存進第一格', await any(/^儲存$/)); await zz(1500); await shot('存檔'); await page.reload(); await zz(6000); log('繼續', await any(/^繼續$/)); await zz(2500); await shot('讀檔'); await any(/^(讀取|載入)$/); await zz(3500);
+    const z = [await line(), await hud()]; await shot('讀回'); log(a[0] === z[0] && a[1] === z[1] ? '✔ 存讀檔一致' : '✗ 存讀檔不一致', JSON.stringify(a), JSON.stringify(z)); last = ''; continue; }
   if (df) await df.locator('[data-larch-action="advance"]').first().click({ force: true, timeout: 2000 }).catch(() => {}); await zz(t ? 130 : 400);
 }
 log('句數', count, '回標題', back, '用時', Math.round((Date.now() - t0) / 1000), '秒　載不到', [...bad].slice(0, 20).join('\n') || '沒有', '　錯誤', errs.slice(0, 5).join('\n') || '沒有'); await b.close(); process.exit(back ? 0 : 1);
