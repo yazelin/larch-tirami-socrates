@@ -11,3 +11,6 @@ xia_stop
 xia_table
 porridge
 hong_look
+stair
+han_break
+hospital_cake
