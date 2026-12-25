@@ -66,8 +66,8 @@ def index():
 <section class="end"><div class="w">{slip("那麼，你想問什麼？")}<p>兩種結局，約四十分鐘。手機、電腦打開網頁就能玩，目前沒有配音。</p><div class="act"><a class="btn" href="{PLAY}">到 Larch 開始玩</a></div></div></section>
 <script>
 document.querySelectorAll('.pin').forEach(function(b){{b.onclick=function(){{document.querySelectorAll('.pin').forEach(function(x){{x.setAttribute('aria-pressed',x===b)}});document.querySelectorAll('.room').forEach(function(r){{r.hidden=r.id!=='r-'+b.dataset.r}})}}}});
-var au=new Audio(),cur=null;function st(){{document.querySelectorAll('.trk button').forEach(function(x){{x.setAttribute('aria-pressed',x===cur&&!au.paused)}})}}
-document.querySelectorAll('.trk button').forEach(function(b){{b.onclick=function(){{if(cur===b){{au.paused?au.play():au.pause()}}else{{if(cur)cur.querySelector('i').style.width=0;cur=b;au.src=b.dataset.a;au.play()}}}}}});
+var au=new Audio(),cur=null;function go(){{au.play().catch(function(){{}})}}function st(){{document.querySelectorAll('.trk button').forEach(function(x){{x.setAttribute('aria-pressed',x===cur&&!au.paused)}})}}
+document.querySelectorAll('.trk button').forEach(function(b){{b.onclick=function(){{if(cur===b){{au.paused?go():au.pause()}}else{{if(cur)cur.querySelector('i').style.width=0;cur=b;au.src=b.dataset.a;go()}}}}}});
 ['play','pause','ended'].forEach(function(t){{au.addEventListener(t,st)}});au.ontimeupdate=function(){{if(cur&&au.duration)cur.querySelector('i').style.width=au.currentTime/au.duration*100+'%'}};
 </script>''',"index.html").replace("url(img/cover.webp)","url(img/cover-1600.webp)")
 DESC="一隻貓，一個只問問題的偵探。四個人都說了謊，要怎麼問，他們才會說實話？網頁就能玩的推理視覺小說，約四十分鐘。"
